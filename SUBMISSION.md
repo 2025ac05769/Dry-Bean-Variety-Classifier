@@ -14,17 +14,16 @@ git add app.py train_models.py requirements.txt README.md SUBMISSION.md test_dat
 git commit -m "Add Dry Bean classifiers, Streamlit app, and evaluation artifacts"
 ```
 
-Create an empty GitHub repository (for example `ml-assignment-2`), then:
+Create an empty GitHub repository named **`ml-assignment-2`** under [naveen291024](https://github.com/naveen291024)  
+(use https://github.com/new — leave “Add a README” **unchecked**), then:
 
 ```powershell
 git branch -M main
-git remote add origin https://github.com/<YOUR_USERNAME>/ml-assignment-2.git
+git remote add origin https://github.com/naveen291024/ml-assignment-2.git
 git push -u origin main
 ```
 
 Make **several meaningful commits** over time if you still edit files (data prep → models → app → README). Course staff may review commit history.
-
-Update the placeholder GitHub URL inside `README.md` section **c**.
 
 ---
 
