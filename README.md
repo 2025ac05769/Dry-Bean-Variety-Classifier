@@ -122,7 +122,7 @@ All models use the same hold-out test set and the same preprocessing workflow. L
 | Decision Tree | About **0.9011 accuracy** and lower AUC (**0.9543**), indicating more variance in class separation than the linear and ensemble models.A single tree overfits local splits and is less calibrated than ensembles or linear models here. |
 | kNN | Solid performance at **0.9118 accuracy**, though still a little behind Logistic Regression and Random Forest.Sensitive to local neighborhoods; Scaling helps it perform well.|
 | Naive Bayes | Good ranking ability (**0.9899 AUC**) but weaker hard-class boundaries with **0.8970 accuracy**.Feature-independence assumption hurts hard class boundaries (e.g. SIRA vs DERMASON) more than ranking quality. |
-| Random Forest (Ensemble) | Very close to the leader, with **0.9192 accuracy** and **0.9022 MCC**. It is a strong benchmark and nearly matches Logistic Regression. |
+| Random Forest (Ensemble) | Very close to the leader, with **0.9192 accuracy** and **0.9022 MCC**. It is a strong benchmark and nearly matches Logistic Regression.Averaging many trees reduces variance versus a single Decision Tree. |
 | **Overall Winner for the current dataset split** | **Logistic Regression** — highest Accuracy, AUC, F1, and MCC on the held-out test set. |
 
 ---
