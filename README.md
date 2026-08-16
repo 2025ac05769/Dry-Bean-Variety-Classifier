@@ -58,7 +58,7 @@ Dry-Bean-Variety-Classifier/
     └── metrics.json
 ```
 
-**Live Streamlit App Link (replace after deploy):**  
+**Live Streamlit App Link:**  
 `https://dry-bean-variety-classifier.streamlit.app`
 
 ---
