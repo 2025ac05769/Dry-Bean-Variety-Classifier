@@ -59,7 +59,7 @@ Dry-Bean-Variety-Classifier/
 ```
 
 **Live Streamlit App Link:**  
-`https://dry-bean-variety-classifier.streamlit.app`
+`https://dry-bean-ml-classifier.streamlit.app`
 
 ---
 
