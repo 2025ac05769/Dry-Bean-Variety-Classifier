@@ -25,3 +25,11 @@ Desktop.ini
 
 #site-packages
 Lib/site-packages/
+
+Scripts/
+pyvenv.cfg
+etc/
+share/
+
+
+

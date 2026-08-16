@@ -1,5 +1,4 @@
 # Dry Bean Multi-Class Classification — ML Assignment 2
-
 Interactive Streamlit app that compares five classical classifiers on the UCI Dry Bean Dataset and lets you score uploaded test CSV files.
 
 ---
@@ -7,6 +6,10 @@ Interactive Streamlit app that compares five classical classifiers on the UCI Dr
 ## a. Problem statement
 
 Agricultural sorting systems need to identify dry bean varieties from geometric measurements of each bean. This project frames that need as a **multi-class classification** problem: given 16 numeric shape features, predict one of seven bean classes (`BARBUNYA`, `BOMBAY`, `CALI`, `DERMASON`, `HOROZ`, `SEKER`, `SIRA`).
+
+In the agricultural and food industries, automated sorting and quality control of crops are critical for optimizing market value, ensuring product uniformity, and minimizing human sorting errors. Manual inspection of dry beans is time-consuming, subjective, and prone to inconsistency due to minor visual variations between different cultivars. 
+
+The objective of this project is to develop and deploy an end-to-end machine learning workflow that automatically classifies dry beans into their respective genetic varieties (such as Seker, Barbunya, Horoz, Cali, Dermason, Sira, and Bombay) based on their computer-vision-extracted morphometric features. Using twelve distinct geometric and texture-based characteristics (such as area, perimeter, eccentricity, and roundness), this project evaluates five distinct classification algorithms to identify the most robust model for precise, real-time automated sorting, which is ultimately served through an interactive Streamlit web application.
 
 We train and evaluate five models on the same stratified train/test split, persist the fitted pipelines, and expose them through a Streamlit web application for demonstration and submission.
 
