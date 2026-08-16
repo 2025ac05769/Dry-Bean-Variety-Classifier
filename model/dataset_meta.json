@@ -32,5 +32,141 @@
   ],
   "test_size": 0.2,
   "random_state": 42,
-  "target_column": "Class"
+  "target_column": "Class",
+  "data_analysis": {
+    "n_rows": 13611,
+    "n_features": 16,
+    "numeric_features": [
+      "Area",
+      "Perimeter",
+      "MajorAxisLength",
+      "MinorAxisLength",
+      "AspectRatio",
+      "Eccentricity",
+      "ConvexArea",
+      "EquivDiameter",
+      "Extent",
+      "Solidity",
+      "Roundness",
+      "Compactness",
+      "ShapeFactor1",
+      "ShapeFactor2",
+      "ShapeFactor3",
+      "ShapeFactor4"
+    ],
+    "missing_values": {},
+    "duplicate_rows": 68,
+    "class_distribution": {
+      "BARBUNYA": 1322,
+      "BOMBAY": 522,
+      "CALI": 1630,
+      "DERMASON": 3546,
+      "HOROZ": 1928,
+      "SEKER": 2027,
+      "SIRA": 2636
+    },
+    "feature_summary": {
+      "Area": {
+        "mean": 53048.2845,
+        "std": 29323.0185,
+        "min": 20420.0,
+        "max": 254616.0
+      },
+      "Perimeter": {
+        "mean": 855.2835,
+        "std": 214.2818,
+        "min": 524.736,
+        "max": 1985.37
+      },
+      "MajorAxisLength": {
+        "mean": 320.1419,
+        "std": 85.691,
+        "min": 183.6012,
+        "max": 738.8602
+      },
+      "MinorAxisLength": {
+        "mean": 202.2707,
+        "std": 44.9684,
+        "min": 122.5127,
+        "max": 460.1985
+      },
+      "AspectRatio": {
+        "mean": 1.5832,
+        "std": 0.2467,
+        "min": 1.0249,
+        "max": 2.4303
+      },
+      "Eccentricity": {
+        "mean": 0.7509,
+        "std": 0.092,
+        "min": 0.219,
+        "max": 0.9114
+      },
+      "ConvexArea": {
+        "mean": 53768.2002,
+        "std": 29773.822,
+        "min": 20684.0,
+        "max": 263261.0
+      },
+      "EquivDiameter": {
+        "mean": 253.0642,
+        "std": 59.1749,
+        "min": 161.2438,
+        "max": 569.3744
+      },
+      "Extent": {
+        "mean": 0.7497,
+        "std": 0.0491,
+        "min": 0.5553,
+        "max": 0.8662
+      },
+      "Solidity": {
+        "mean": 0.9871,
+        "std": 0.0047,
+        "min": 0.9192,
+        "max": 0.9947
+      },
+      "Roundness": {
+        "mean": 0.8733,
+        "std": 0.0595,
+        "min": 0.4896,
+        "max": 0.9907
+      },
+      "Compactness": {
+        "mean": 0.7999,
+        "std": 0.0617,
+        "min": 0.6406,
+        "max": 0.9873
+      },
+      "ShapeFactor1": {
+        "mean": 0.0066,
+        "std": 0.0011,
+        "min": 0.0028,
+        "max": 0.0105
+      },
+      "ShapeFactor2": {
+        "mean": 0.0017,
+        "std": 0.0006,
+        "min": 0.0006,
+        "max": 0.0037
+      },
+      "ShapeFactor3": {
+        "mean": 0.6436,
+        "std": 0.099,
+        "min": 0.4103,
+        "max": 0.9748
+      },
+      "ShapeFactor4": {
+        "mean": 0.9951,
+        "std": 0.0044,
+        "min": 0.9477,
+        "max": 0.9997
+      }
+    }
+  },
+  "preprocessing": {
+    "missing_values_strategy": "median imputation per feature",
+    "duplicate_rows_removed": true,
+    "feature_encoding": "label encoding for target"
+  }
 }

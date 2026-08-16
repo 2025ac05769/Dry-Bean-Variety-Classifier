@@ -1,47 +1,47 @@
 {
   "Logistic Regression": {
-    "Accuracy": 0.9207,
-    "AUC": 0.9934,
-    "Precision": 0.9215,
-    "Recall": 0.9207,
-    "F1": 0.9209,
-    "MCC": 0.9042,
-    "_classification_report": "              precision    recall  f1-score   support\n\n    BARBUNYA       0.95      0.89      0.92       265\n      BOMBAY       1.00      1.00      1.00       104\n        CALI       0.93      0.94      0.94       326\n    DERMASON       0.92      0.91      0.92       709\n       HOROZ       0.96      0.95      0.96       386\n       SEKER       0.93      0.95      0.94       406\n        SIRA       0.85      0.88      0.86       527\n\n    accuracy                           0.92      2723\n   macro avg       0.93      0.93      0.93      2723\nweighted avg       0.92      0.92      0.92      2723\n"
+    "Accuracy": 0.9195,
+    "AUC": 0.9935,
+    "Precision": 0.9201,
+    "Recall": 0.9195,
+    "F1": 0.9197,
+    "MCC": 0.9028,
+    "_classification_report": "              precision    recall  f1-score   support\n\n    BARBUNYA       0.93      0.89      0.91       265\n      BOMBAY       1.00      1.00      1.00       104\n        CALI       0.91      0.94      0.93       326\n    DERMASON       0.93      0.91      0.92       709\n       HOROZ       0.96      0.94      0.95       372\n       SEKER       0.93      0.94      0.94       406\n        SIRA       0.86      0.89      0.87       527\n\n    accuracy                           0.92      2709\n   macro avg       0.93      0.93      0.93      2709\nweighted avg       0.92      0.92      0.92      2709\n"
   },
   "Decision Tree": {
-    "Accuracy": 0.8979,
-    "AUC": 0.9495,
-    "Precision": 0.8983,
-    "Recall": 0.8979,
-    "F1": 0.898,
-    "MCC": 0.8766,
-    "_classification_report": "              precision    recall  f1-score   support\n\n    BARBUNYA       0.87      0.90      0.88       265\n      BOMBAY       1.00      1.00      1.00       104\n        CALI       0.92      0.91      0.92       326\n    DERMASON       0.89      0.90      0.89       709\n       HOROZ       0.95      0.91      0.93       386\n       SEKER       0.92      0.93      0.93       406\n        SIRA       0.83      0.83      0.83       527\n\n    accuracy                           0.90      2723\n   macro avg       0.91      0.91      0.91      2723\nweighted avg       0.90      0.90      0.90      2723\n"
+    "Accuracy": 0.9011,
+    "AUC": 0.9543,
+    "Precision": 0.9013,
+    "Recall": 0.9011,
+    "F1": 0.9012,
+    "MCC": 0.8804,
+    "_classification_report": "              precision    recall  f1-score   support\n\n    BARBUNYA       0.89      0.90      0.90       265\n      BOMBAY       1.00      1.00      1.00       104\n        CALI       0.92      0.92      0.92       326\n    DERMASON       0.89      0.89      0.89       709\n       HOROZ       0.95      0.93      0.94       372\n       SEKER       0.93      0.93      0.93       406\n        SIRA       0.83      0.84      0.83       527\n\n    accuracy                           0.90      2709\n   macro avg       0.92      0.92      0.92      2709\nweighted avg       0.90      0.90      0.90      2709\n"
   },
   "kNN": {
-    "Accuracy": 0.9137,
-    "AUC": 0.9837,
-    "Precision": 0.9144,
-    "Recall": 0.9137,
-    "F1": 0.9139,
-    "MCC": 0.8956,
-    "_classification_report": "              precision    recall  f1-score   support\n\n    BARBUNYA       0.94      0.87      0.90       265\n      BOMBAY       1.00      1.00      1.00       104\n        CALI       0.91      0.94      0.93       326\n    DERMASON       0.90      0.91      0.91       709\n       HOROZ       0.96      0.95      0.95       386\n       SEKER       0.95      0.94      0.94       406\n        SIRA       0.84      0.87      0.85       527\n\n    accuracy                           0.91      2723\n   macro avg       0.93      0.92      0.93      2723\nweighted avg       0.91      0.91      0.91      2723\n"
+    "Accuracy": 0.9118,
+    "AUC": 0.9832,
+    "Precision": 0.9123,
+    "Recall": 0.9118,
+    "F1": 0.9119,
+    "MCC": 0.8933,
+    "_classification_report": "              precision    recall  f1-score   support\n\n    BARBUNYA       0.92      0.87      0.89       265\n      BOMBAY       1.00      1.00      1.00       104\n        CALI       0.90      0.94      0.92       326\n    DERMASON       0.91      0.91      0.91       709\n       HOROZ       0.96      0.94      0.95       372\n       SEKER       0.95      0.94      0.94       406\n        SIRA       0.85      0.87      0.86       527\n\n    accuracy                           0.91      2709\n   macro avg       0.93      0.92      0.92      2709\nweighted avg       0.91      0.91      0.91      2709\n"
   },
   "Naive Bayes": {
-    "Accuracy": 0.8979,
-    "AUC": 0.9902,
-    "Precision": 0.9007,
-    "Recall": 0.8979,
-    "F1": 0.8981,
-    "MCC": 0.8773,
-    "_classification_report": "              precision    recall  f1-score   support\n\n    BARBUNYA       0.90      0.80      0.85       265\n      BOMBAY       1.00      1.00      1.00       104\n        CALI       0.86      0.92      0.89       326\n    DERMASON       0.93      0.86      0.90       709\n       HOROZ       0.95      0.95      0.95       386\n       SEKER       0.92      0.94      0.93       406\n        SIRA       0.81      0.89      0.84       527\n\n    accuracy                           0.90      2723\n   macro avg       0.91      0.91      0.91      2723\nweighted avg       0.90      0.90      0.90      2723\n"
+    "Accuracy": 0.897,
+    "AUC": 0.9899,
+    "Precision": 0.8997,
+    "Recall": 0.897,
+    "F1": 0.8972,
+    "MCC": 0.8762,
+    "_classification_report": "              precision    recall  f1-score   support\n\n    BARBUNYA       0.87      0.80      0.83       265\n      BOMBAY       1.00      1.00      1.00       104\n        CALI       0.86      0.92      0.89       326\n    DERMASON       0.94      0.86      0.90       709\n       HOROZ       0.95      0.95      0.95       372\n       SEKER       0.92      0.94      0.93       406\n        SIRA       0.81      0.90      0.85       527\n\n    accuracy                           0.90      2709\n   macro avg       0.91      0.91      0.91      2709\nweighted avg       0.90      0.90      0.90      2709\n"
   },
   "Random Forest (Ensemble)": {
-    "Accuracy": 0.9221,
-    "AUC": 0.992,
-    "Precision": 0.9222,
-    "Recall": 0.9221,
-    "F1": 0.9221,
-    "MCC": 0.9058,
-    "_classification_report": "              precision    recall  f1-score   support\n\n    BARBUNYA       0.94      0.90      0.92       265\n      BOMBAY       1.00      1.00      1.00       104\n        CALI       0.94      0.94      0.94       326\n    DERMASON       0.91      0.92      0.91       709\n       HOROZ       0.97      0.96      0.96       386\n       SEKER       0.94      0.96      0.95       406\n        SIRA       0.86      0.86      0.86       527\n\n    accuracy                           0.92      2723\n   macro avg       0.94      0.93      0.93      2723\nweighted avg       0.92      0.92      0.92      2723\n"
+    "Accuracy": 0.9192,
+    "AUC": 0.9919,
+    "Precision": 0.9192,
+    "Recall": 0.9192,
+    "F1": 0.9191,
+    "MCC": 0.9022,
+    "_classification_report": "              precision    recall  f1-score   support\n\n    BARBUNYA       0.92      0.89      0.90       265\n      BOMBAY       1.00      1.00      1.00       104\n        CALI       0.92      0.93      0.93       326\n    DERMASON       0.91      0.93      0.92       709\n       HOROZ       0.96      0.94      0.95       372\n       SEKER       0.94      0.96      0.95       406\n        SIRA       0.87      0.86      0.86       527\n\n    accuracy                           0.92      2709\n   macro avg       0.93      0.93      0.93      2709\nweighted avg       0.92      0.92      0.92      2709\n"
   }
 }

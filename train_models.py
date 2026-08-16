@@ -15,9 +15,11 @@ from pathlib import Path
 from urllib.request import urlopen
 
 import joblib
+import matplotlib.pyplot as plt
 import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
+from sklearn.impute import SimpleImputer
 from sklearn.metrics import (
     accuracy_score,
     classification_report,
@@ -81,11 +83,89 @@ def load_dry_bean() -> pd.DataFrame:
     return frame.dropna().reset_index(drop=True)
 
 
+def analyze_dataset(frame: pd.DataFrame) -> dict:
+    """Summarize dataset quality and class balance before training."""
+    feature_cols = [c for c in frame.columns if c != TARGET_COL]
+    numeric_cols = [c for c in feature_cols if pd.api.types.is_numeric_dtype(frame[c])]
+    summary = {
+        "n_rows": int(len(frame)),
+        "n_features": int(len(feature_cols)),
+        "numeric_features": numeric_cols,
+        "missing_values": {
+            col: int(frame[col].isna().sum())
+            for col in feature_cols
+            if frame[col].isna().sum() > 0
+        },
+        "duplicate_rows": int(frame.duplicated().sum()),
+        "class_distribution": frame[TARGET_COL].astype(str).value_counts().sort_index().to_dict(),
+        "feature_summary": {
+            col: {
+                "mean": round(float(frame[col].mean()), 4),
+                "std": round(float(frame[col].std(ddof=0)), 4),
+                "min": round(float(frame[col].min()), 4),
+                "max": round(float(frame[col].max()), 4),
+            }
+            for col in numeric_cols
+        },
+    }
+    return summary
+
+
+def plot_class_distribution(frame: pd.DataFrame, output_path: str | Path | None = None) -> Path:
+    """Save a bar chart for the target-class distribution."""
+    if output_path is None:
+        output_path = DATA_DIR / "class_distribution.png"
+    output_path = Path(output_path)
+
+    counts = frame[TARGET_COL].astype(str).value_counts().sort_index()
+    fig, ax = plt.subplots(figsize=(10, 6))
+    ax.bar(counts.index, counts.values, color="steelblue")
+    ax.set_title("Dry Bean Class Distribution")
+    ax.set_xlabel("Bean Class")
+    ax.set_ylabel("Count")
+    ax.tick_params(axis="x", rotation=45)
+    fig.tight_layout()
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(output_path, dpi=200, bbox_inches="tight")
+    plt.close(fig)
+    return output_path
+
+
+def prepare_training_data(
+    frame: pd.DataFrame,
+    test_size: float = TEST_SIZE,
+    random_state: int = RANDOM_STATE,
+) -> tuple[pd.DataFrame, pd.DataFrame, pd.Series, pd.Series, list[str]]:
+    """Clean, encode, and split the bean dataset for model training."""
+    clean_frame = frame.copy()
+    clean_frame = clean_frame.drop_duplicates().reset_index(drop=True)
+    feature_cols = [c for c in clean_frame.columns if c != TARGET_COL]
+
+    X = clean_frame[feature_cols].copy()
+    for col in feature_cols:
+        X[col] = pd.to_numeric(X[col], errors="coerce")
+    X = X.fillna(X.median(numeric_only=True))
+
+    y_raw = clean_frame[TARGET_COL].astype(str)
+    label_encoder = LabelEncoder()
+    y = label_encoder.fit_transform(y_raw)
+
+    X_train, X_test, y_train, y_test = train_test_split(
+        X,
+        y,
+        test_size=test_size,
+        random_state=random_state,
+        stratify=y,
+    )
+    return X_train, X_test, y_train, y_test, feature_cols
+
+
 def build_models() -> dict[str, Pipeline]:
-    """Return named sklearn Pipelines (scaler + classifier where useful)."""
+    """Return named sklearn Pipelines with imputing + scaling + classifier."""
     return {
         "Logistic Regression": Pipeline(
             [
+                ("imputer", SimpleImputer(strategy="median")),
                 ("scaler", StandardScaler()),
                 (
                     "clf",
@@ -98,6 +178,7 @@ def build_models() -> dict[str, Pipeline]:
         ),
         "Decision Tree": Pipeline(
             [
+                ("imputer", SimpleImputer(strategy="median")),
                 (
                     "clf",
                     DecisionTreeClassifier(
@@ -109,18 +190,21 @@ def build_models() -> dict[str, Pipeline]:
         ),
         "kNN": Pipeline(
             [
+                ("imputer", SimpleImputer(strategy="median")),
                 ("scaler", StandardScaler()),
                 ("clf", KNeighborsClassifier(n_neighbors=7)),
             ]
         ),
         "Naive Bayes": Pipeline(
             [
+                ("imputer", SimpleImputer(strategy="median")),
                 ("scaler", StandardScaler()),
                 ("clf", GaussianNB()),
             ]
         ),
         "Random Forest (Ensemble)": Pipeline(
             [
+                ("imputer", SimpleImputer(strategy="median")),
                 (
                     "clf",
                     RandomForestClassifier(
@@ -192,20 +276,20 @@ def main() -> None:
     df = load_dry_bean()
     print(f"Loaded shape: {df.shape}")
 
-    feature_cols = [c for c in df.columns if c != TARGET_COL]
-    X = df[feature_cols]
-    y_raw = df[TARGET_COL].astype(str)
+    data_analysis = analyze_dataset(df)
+    print("Data analysis summary:")
+    print(f"- rows={data_analysis['n_rows']}, features={data_analysis['n_features']}")
+    print(f"- missing values={data_analysis['missing_values']}")
+    print(f"- duplicate rows={data_analysis['duplicate_rows']}")
+    print(f"- class distribution={data_analysis['class_distribution']}")
+
+    plot_path = plot_class_distribution(df, DATA_DIR / "class_distribution.png")
+    print(f"Saved class-distribution plot -> {plot_path}")
+
+    X_train, X_test, y_train, y_test, feature_cols = prepare_training_data(df)
 
     label_encoder = LabelEncoder()
-    y = label_encoder.fit_transform(y_raw)
-
-    X_train, X_test, y_train, y_test = train_test_split(
-        X,
-        y,
-        test_size=TEST_SIZE,
-        random_state=RANDOM_STATE,
-        stratify=y,
-    )
+    label_encoder.fit(df[TARGET_COL].astype(str))
 
     # Persist full raw frame for reference + test CSV for Streamlit / submission
     df.to_csv(DATA_DIR / "dry_bean_full.csv", index=False)
@@ -245,6 +329,12 @@ def main() -> None:
         "test_size": TEST_SIZE,
         "random_state": RANDOM_STATE,
         "target_column": TARGET_COL,
+        "data_analysis": data_analysis,
+        "preprocessing": {
+            "missing_values_strategy": "median imputation per feature",
+            "duplicate_rows_removed": True,
+            "feature_encoding": "label encoding for target",
+        },
     }
     with open(MODEL_DIR / "dataset_meta.json", "w", encoding="utf-8") as f:
         json.dump(meta, f, indent=2)

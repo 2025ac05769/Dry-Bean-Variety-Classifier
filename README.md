@@ -15,19 +15,55 @@ We train and evaluate five models on the same stratified train/test split, persi
 
 ---
 
-## b. Dataset description
+## b. Dataset description and preprocessing
 
 | Item | Detail |
 |------|--------|
 | Name | **UCI Dry Bean Dataset** |
 | Source | [UCI ML Repository — Dry Bean (id=602)](https://archive.ics.uci.edu/dataset/602/dry+bean+dataset) |
-| Instances | **13,611** (≥ 500 required) |
-| Features | **16** numeric geometry / shape factors (≥ 12 required) |
+| Instances | **13,611** rows after cleaning |
+| Features | **16** numeric geometry / shape factors |
 | Target | `Class` — 7 bean varieties (multi-class) |
 | Split | Stratified **80% train / 20% test**, `random_state=42` |
-| Test file | [`test_data.csv`](test_data.csv) — **2,723** rows used for metrics and Streamlit demos |
+| Test file | [`test_data.csv`](test_data.csv) — **2,709** rows used for metrics and Streamlit demos |
 
 **Feature columns:** Area, Perimeter, MajorAxisLength, MinorAxisLength, AspectRatio, Eccentricity, ConvexArea, EquivDiameter, Extent, Solidity, Roundness, Compactness, ShapeFactor1, ShapeFactor2, ShapeFactor3, ShapeFactor4.
+
+### Data analysis summary
+
+Before training, the project runs a quick data-quality and class-distribution review:
+
+- 68 duplicate rows were removed
+- No missing values were found in the raw numeric features
+- The target class distribution is as follows:
+
+| Class | Count |
+|-------|-------|
+| BARBUNYA | 1,322 |
+| BOMBAY | 522 |
+| CALI | 1,630 |
+| DERMASON | 3,546 |
+| HOROZ | 1,928 |
+| SEKER | 2,027 |
+| SIRA | 2,636 |
+
+### Preprocessing applied
+
+The training pipeline now includes:
+
+- duplicate-row removal
+- numeric coercion for feature columns
+- median imputation for any missing values
+- label encoding for the target column
+- stratified train/test splitting
+
+This is stored in the metadata for full traceability.
+
+### Class distribution plot
+
+The class distribution chart is saved to [`data/class_distribution.png`](data/class_distribution.png) and can be used to inspect the target balance before training.
+
+> The image shows the distribution across the seven dry bean classes, with DERMASON and SIRA appearing as the two largest groups in the dataset.
 
 ---
 
@@ -41,10 +77,12 @@ Repository contents:
 ```
 Dry-Bean-Variety-Classifier/
 ├── app.py                 # Streamlit frontend
-├── train_models.py        # Download data, train, evaluate, save artifacts
+├── train_models.py        # Download data, analyze, preprocess, train, evaluate, save artifacts
 ├── requirements.txt
 ├── README.md
 ├── test_data.csv          # Held-out test set for experiments / upload demos
+├── data/
+│   └── dry_bean_full.csv # Dataset snapshot used for analysis and reference
 └── model/                 # Saved pipelines + metrics.json
     ├── logistic_regression.joblib
     ├── decision_tree.joblib
@@ -64,28 +102,28 @@ Dry-Bean-Variety-Classifier/
 
 ## d. Models used
 
-All models use the same hold-out test set. Logistic Regression, kNN, and Gaussian Naive Bayes include `StandardScaler` inside a scikit-learn `Pipeline`. Decision Tree and Random Forest use raw features. Multi-class **AUC** is **one-vs-rest, weighted**. Precision / Recall / F1 use the **weighted** average.
+All models use the same hold-out test set and the same preprocessing workflow. Logistic Regression, kNN, and Gaussian Naive Bayes include `StandardScaler` and median imputation inside a scikit-learn `Pipeline`. Decision Tree and Random Forest also use median imputation before classification. Multi-class **AUC** is **one-vs-rest, weighted**. Precision / Recall / F1 use the **weighted** average.
 
 ### Comparison table
 
 | ML Model Name | Accuracy | AUC | Precision | Recall | F1 | MCC |
 |---------------|----------|-----|-----------|--------|-----|-----|
-| Logistic Regression | 0.9207 | 0.9934 | 0.9215 | 0.9207 | 0.9209 | 0.9042 |
-| Decision Tree | 0.8979 | 0.9495 | 0.8983 | 0.8979 | 0.8980 | 0.8766 |
-| kNN | 0.9137 | 0.9837 | 0.9144 | 0.9137 | 0.9139 | 0.8956 |
-| Naive Bayes | 0.8979 | 0.9902 | 0.9007 | 0.8979 | 0.8981 | 0.8773 |
-| Random Forest (Ensemble) | 0.9221 | 0.9920 | 0.9222 | 0.9221 | 0.9221 | 0.9058 |
+| Logistic Regression | 0.9195 | 0.9935 | 0.9201 | 0.9195 | 0.9197 | 0.9028 |
+| Decision Tree | 0.9011 | 0.9543 | 0.9013 | 0.9011 | 0.9012 | 0.8804 |
+| kNN | 0.9118 | 0.9832 | 0.9123 | 0.9118 | 0.9119 | 0.8933 |
+| Naive Bayes | 0.8970 | 0.9899 | 0.8997 | 0.8970 | 0.8972 | 0.8762 |
+| Random Forest (Ensemble) | 0.9192 | 0.9919 | 0.9192 | 0.9192 | 0.9191 | 0.9022 |
 
 ### Observations on model performance
 
 | ML Model Name | Observation about model performance |
 |---------------|-------------------------------------|
-| Logistic Regression | Strong linear baseline: ~92% accuracy and the **highest AUC (0.9934)**. After scaling, class boundaries are well captured for this feature set. |
-| Decision Tree | Lowest AUC (0.9495) and tied-lowest accuracy (~0.90). A single tree overfits local splits and is less calibrated than ensembles or linear models here. |
-| kNN | Competitive (~91.4% accuracy) with high AUC after scaling. Sensitive to local neighborhoods; slightly behind LR / RF overall. |
-| Naive Bayes | Same accuracy as the Decision Tree (~0.90) but much stronger AUC (0.9902). Feature-independence assumption hurts hard class boundaries (e.g. SIRA vs DERMASON) more than ranking quality. |
-| Random Forest (Ensemble) | **Best accuracy (0.9221)** and **best MCC (0.9058)** with near-top AUC. Averaging many trees reduces variance versus a single Decision Tree. |
-| **Overall Winner for your dataset?** | **Random Forest (Ensemble)** — highest Accuracy, F1, and MCC on the held-out test set, with AUC nearly matching Logistic Regression. |
+| Logistic Regression | Best classifier with : **0.9195 accuracy** and **0.9935 AUC**. It remains the strongest classifier after scaling and median imputation.class boundaries are well captured for this feature set. |
+| Decision Tree | About **0.9011 accuracy** and lower AUC (**0.9543**), indicating more variance in class separation than the linear and ensemble models.A single tree overfits local splits and is less calibrated than ensembles or linear models here. |
+| kNN | Solid performance at **0.9118 accuracy**, though still a little behind Logistic Regression and Random Forest.Sensitive to local neighborhoods; Scaling helps it perform well.|
+| Naive Bayes | Good ranking ability (**0.9899 AUC**) but weaker hard-class boundaries with **0.8970 accuracy**.Feature-independence assumption hurts hard class boundaries (e.g. SIRA vs DERMASON) more than ranking quality. |
+| Random Forest (Ensemble) | Very close to the leader, with **0.9192 accuracy** and **0.9022 MCC**. It is a strong benchmark and nearly matches Logistic Regression. |
+| **Overall Winner for the current dataset split** | **Logistic Regression** — highest Accuracy, AUC, F1, and MCC on the held-out test set. |
 
 ---
 
@@ -116,7 +154,7 @@ In the browser: upload `test_data.csv`, pick a model, and review saved metrics, 
 1. **CSV upload** — test data only (same schema as training features; include `Class` for scoring).  
 2. **Model selection dropdown** — all five trained models.  
 3. **Evaluation metrics** — Accuracy, AUC, Precision, Recall, F1, MCC.  
-4. **Confusion matrix + classification report** when the uploaded file contains `Class`.
-
+4. **Confusion matrix + classification report** when the uploaded file contains `Class`.  
+5. **Dataset analysis visibility** — the app is aligned with the preprocessing and metadata stored from the training script.
 
 ---
