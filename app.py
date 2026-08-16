@@ -171,31 +171,19 @@ def main():
         f"(test_size={meta['test_size']}, random_state={meta['random_state']})."
     )
 
-    if uploaded is None:
-        st.info(
-            "Upload `test_data.csv` from this repository to run live predictions, "
-            "confusion matrix, and classification report on your file."
-        )
-        # Still show comparison of all models from metrics.json
-        st.subheader("All models — saved test-set comparison")
-        table = pd.DataFrame(
-            [
-                {
-                    "ML Model Name": name,
-                    "Accuracy": vals["Accuracy"],
-                    "AUC": vals["AUC"],
-                    "Precision": vals["Precision"],
-                    "Recall": vals["Recall"],
-                    "F1": vals["F1"],
-                    "MCC": vals["MCC"],
-                }
-                for name, vals in saved_metrics.items()
-            ]
-        )
-        st.dataframe(table, use_container_width=True, hide_index=True)
-        return
+    if uploaded is not None:
+        st.success("Using uploaded dataset for evaluation.")
+        data = pd.read_csv(uploaded)
+    else:
+        default_csv_path = ROOT / "test_data.csv"
+        if default_csv_path.exists():
+            st.info("No file uploaded. Showing evaluation for the default hold-out 'test_data.csv'.")
+            data = pd.read_csv(default_csv_path)
+        else:
+            st.error("Default 'test_data.csv' missing from root directory. Please upload a file to evaluate.")
+            st.stop()
 
-    data = pd.read_csv(uploaded)
+    # data = pd.read_csv(uploaded)
     st.write(f"Uploaded shape: **{data.shape[0]}** rows × **{data.shape[1]}** columns")
 
     missing = [c for c in feature_cols if c not in data.columns]
@@ -233,7 +221,10 @@ def main():
         y_true = encoder.transform(y_true_raw)
         live = live_metrics(y_true, preds_enc, proba, len(encoder.classes_))
 
-        st.subheader("Live metrics on uploaded file")
+        if uploaded is not None:
+            st.subheader(f"Live Metrics on Uploaded File — {model_name}")
+        else:
+            st.subheader(f"Evaluation Metrics on Default Hold-Out Test Set — {model_name}")
         lc = st.columns(6)
         lc[0].metric("Accuracy", live["Accuracy"])
         lc[1].metric("AUC", live["AUC"])
