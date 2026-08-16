@@ -34,12 +34,12 @@ We train and evaluate five models on the same stratified train/test split, persi
 ## c. GitHub Repository Link
 
 > **GitHub repository:**  
-> https://github.com/naveen291024/ml-assignment-2
+> https://github.com/2025ac05769/Dry-Bean-Variety-Classifier
 
 Repository contents:
 
 ```
-ml-assignment-2/
+Dry-Bean-Variety-Classifier/
 ├── app.py                 # Streamlit frontend
 ├── train_models.py        # Download data, train, evaluate, save artifacts
 ├── requirements.txt
@@ -59,7 +59,7 @@ ml-assignment-2/
 ```
 
 **Live Streamlit App Link (replace after deploy):**  
-`https://<YOUR-APP-NAME>.streamlit.app`
+`https://dry-bean-variety-classifier.streamlit.app`
 
 ---
 
@@ -119,7 +119,6 @@ In the browser: upload `test_data.csv`, pick a model, and review saved metrics, 
 3. **Evaluation metrics** — Accuracy, AUC, Precision, Recall, F1, MCC.  
 4. **Confusion matrix + classification report** when the uploaded file contains `Class`.
 
-## Streamlit app link : https://dry-bean-ml-classifier.streamlit.app/
 
 ---
 
