@@ -119,6 +119,8 @@ In the browser: upload `test_data.csv`, pick a model, and review saved metrics, 
 3. **Evaluation metrics** — Accuracy, AUC, Precision, Recall, F1, MCC.  
 4. **Confusion matrix + classification report** when the uploaded file contains `Class`.
 
+## Streamlit app link : https://dry-bean-ml-classifier.streamlit.app/
+
 ---
 
 ## Academic note

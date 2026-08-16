@@ -141,11 +141,68 @@ def main():
         st.write(f"Instances (full): **{meta['n_instances']}**")
         st.write(f"Classes: **{meta['n_classes']}**")
         st.caption(", ".join(meta["classes"]))
+        
         st.divider()
-        st.markdown(
-            "Expected feature columns must match training. "
-            f"Target column (optional for scoring): `{meta['target_column']}`."
-        )
+        st.header("📥 Test Data Download Center")
+        st.markdown("Download a test file to check or upload back into the application.")
+        
+        # Load the base test data from your root folder
+        default_csv_path = ROOT / "test_data.csv"
+        if default_csv_path.exists():
+            base_test_df = pd.read_csv(default_csv_path)
+            total_test_rows = len(base_test_df)
+            
+            # Select Download Strategy Option
+            download_option = st.radio(
+                "Choose download file type:",
+                ["Option 1 — Full Test File", "Option 2 — Smaller Random Sample"]
+            )
+            
+            if download_option == "Option 1 — Full Test File":
+                st.caption(f"Complete test set kept aside during training ({total_test_rows} rows). Best when you want the same evaluation used during model comparison.")
+                final_download_df = base_test_df
+                filename = "full_test_data.csv"
+            else:
+                st.caption("Creates a new smaller CSV from the full test set. Useful for a quick check or as a short template before uploading.")
+                
+                # Sample configuration sliders and number inputs
+                sample_rows = st.slider("How many rows in the sample?", min_value=20, max_value=total_test_rows, value=280, step=10)
+                random_seed = st.number_input("Random seed (controls which rows are picked)", min_value=0, max_value=9999, value=7)
+                
+                st.markdown(f"""
+                **Sample settings right now**
+                * Rows: **{sample_rows}**
+                * Seed: **{random_seed}**
+                * *Same seed keeps the sample reproducible. Change seed to get different rows.*
+                """)
+                
+                # Extract random sample safely
+                final_download_df = base_test_df.sample(n=sample_rows, random_state=random_seed).reset_index(drop=True)
+                filename = f"sample_test_data_seed_{random_seed}.csv"
+            
+            # Convert dataframe to CSV string buffer stream for downloading
+            csv_buffer = final_download_df.to_csv(index=False).encode('utf-8')
+            
+            st.download_button(
+                label="📥 Download Selected CSV",
+                data=csv_buffer,
+                file_name=filename,
+                mime="text/csv",
+                use_container_width=True
+            )
+        else:
+            st.error("Base 'test_data.csv' missing from root directory. Download feature disabled.")
+            
+        st.divider()
+        st.markdown(f"Expected feature columns must match training. Target column (optional for scoring): `{meta['target_column']}`.")
+        
+        st.markdown(f"""
+        **Train vs Test Info**
+        * **Training:** {meta.get('n_instances', 13611) - total_test_rows if default_csv_path.exists() else 10888} rows (80%) — used only to fit models
+        * **Default Evaluation:** {total_test_rows if default_csv_path.exists() else 2723} test rows kept aside during training (`test_data.csv`)
+        * **Upload:** Scores the CSV file provided in the uploader widget.
+        * *Live metrics and the confusion matrix always use the evaluation file, never the training set.*
+        """)
 
     uploaded = st.file_uploader(
         "Upload test data CSV",
