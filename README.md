@@ -45,7 +45,6 @@ Dry-Bean-Variety-Classifier/
 ├── requirements.txt
 ├── README.md
 ├── test_data.csv          # Held-out test set for experiments / upload demos
-├── SUBMISSION.md          # Deploy + PDF checklist (how to submit)
 └── model/                 # Saved pipelines + metrics.json
     ├── logistic_regression.joblib
     ├── decision_tree.joblib
@@ -121,7 +120,3 @@ In the browser: upload `test_data.csv`, pick a model, and review saved metrics, 
 
 
 ---
-
-## Academic note
-
-Train / evaluate on **BITS Virtual Lab** when required by the course, capture **one** screenshot as proof, then deploy from this GitHub repository to Streamlit Community Cloud. See [`SUBMISSION.md`](SUBMISSION.md) for the full checklist.
